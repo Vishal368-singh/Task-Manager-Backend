@@ -10,7 +10,7 @@ class Settings:
     # Database
     DATABASE_URL = os.getenv(
         "DATABASE_URL", 
-        "postgresql://user:password@localhost:5432/taskmanager"
+        "postgresql://user:postgres%40321@localhost:5432/Task-Manager"
     )
     
     # JWT
@@ -19,12 +19,11 @@ class Settings:
     ACCESS_TOKEN_EXPIRE_MINUTES = 30
     REFRESH_TOKEN_EXPIRE_DAYS = 7
     
-    # CORS
-    CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+    # CORS - Allow all localhost origins for development
+    CORS_ORIGINS = ["http://localhost:4200"]
     CORS_CREDENTIALS = True
     CORS_METHODS = ["*"]
     CORS_HEADERS = ["*"]
-    
     # API
     API_PREFIX = "/api"
 
