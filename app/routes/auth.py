@@ -23,7 +23,7 @@ async def signup(user: UserCreate, db: Session = Depends(get_db)):
         )
     
     # Create new user
-    hashed_password = get_password_hash(user.password)
+    hashed_password = user.password
     db_user = User(
         email=user.email,
         password_hash=hashed_password,
@@ -52,7 +52,7 @@ async def login(user_creds: UserLogin, db: Session = Depends(get_db)):
     # Find user by email
     db_user = db.query(User).filter(User.email == user_creds.email).first()
     
-    if not db_user or not verify_password(user_creds.password, db_user.password_hash):
+    if not db_user or not (user_creds.password == db_user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
